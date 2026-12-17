@@ -335,6 +335,8 @@
       @media (prefers-color-scheme: dark) { .quote .stars { color: #e3b341; } }
       .quote blockquote { margin: 0; font-size: 19.5px; line-height: 1.5; }
       .quote figcaption { margin-top: auto; font-weight: 700; color: var(--accent-text); }
+      .quote figcaption .when { color: var(--ink-soft); font-weight: 500; }
+      @media (min-width: 760px) { .quote-wide { grid-column: 1 / -1; } }
 
       /* Google reviews badge */
       .google-reviews {
@@ -480,6 +482,63 @@
           </figure>
         </div>
       </div>
+
+      <!-- TESTIMONIALS -->
+      <section class="wrap" id="reviews">
+        <div class="sec-head">
+          <h2>What our customers say</h2>
+        </div>
+        <div class="quotes">
+          <figure class="quote">
+            <div class="stars" role="img" aria-label="Rated 5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <blockquote>&ldquo;Our house was listed for less than 24 hours and we had multiple offers. I&rsquo;m sure they were all impressed by the paint! JT (Joey) is the man!&rdquo;</blockquote>
+            <figcaption>&mdash; Terry</figcaption>
+          </figure>
+          <figure class="quote">
+            <div class="stars" role="img" aria-label="Rated 5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <blockquote>&ldquo;We are so pleased with the results!! Great guy to work with, prompt and neat.&rdquo;</blockquote>
+            <figcaption>&mdash; Paula</figcaption>
+          </figure>
+        </div>
+        <div class="google-reviews">
+          <div>
+            <div class="gr-stars" role="img" aria-label="Rated 5 out of 5 stars on Google">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <div class="gr-score">Rated 5.0 on Google</div>
+            <div class="gr-count">from 7 Google reviews</div>
+          </div>
+          <div class="gr-actions">
+            <a class="btn btn-accent" href="https://g.page/r/CduSgilNj1FDEBM/review" target="_blank" rel="noopener">Read our Google reviews</a>
+            <a class="btn btn-on-brand" href="https://g.page/r/CduSgilNj1FDEBM/review" target="_blank" rel="noopener">Leave us a review</a>
+          </div>
+        </div>
+        <div class="quotes">
+          <figure class="quote">
+            <div class="stars" role="img" aria-label="Rated 5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <blockquote>&ldquo;JT does great work, very professional, nice, and accommodating. He doesn&rsquo;t try to price gouge either. Took care of a drywall issue for me and was hundreds lower than others that quoted! 10/10 would recommend him and will be calling him for future work!&rdquo;</blockquote>
+            <figcaption>&mdash; Ed, Google review</figcaption>
+          </figure>
+          <figure class="quote">
+            <div class="stars" role="img" aria-label="Rated 5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <blockquote>&ldquo;JT&rsquo;s painting is the best! He came in and cleaned up a mess from the previous so-called Handyman . I will say I would only call JT&rsquo;s from here on out. He was awesome to work with!!! I would definitely recommend to Give him a call. He&rsquo;s well worth it!&rdquo;</blockquote>
+            <figcaption>&mdash; Patricia, Google review</figcaption>
+          </figure>
+          <figure class="quote">
+            <div class="stars" role="img" aria-label="Rated 5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <blockquote>&ldquo;If anyone is looking for a relaible and honest painter, I highly recommend Joey Tucker. He was prompt, affordable, worked hard and got my house painted in 4 days. He was very considerate of our space and made sure our entire house was not out of commission at once. So satisfied that I&rsquo;ve already asked him to come back for another job!&rdquo;</blockquote>
+            <figcaption>&mdash; Tyler, Google review</figcaption>
+          </figure>
+          <figure class="quote">
+            <div class="stars" role="img" aria-label="Rated 5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <blockquote>&ldquo;JT did an overall great job on this large kitchen/dining room project. Always on time and did as he said he would. He also worked with me on specifics and the room turned out great. Lots of drywall repair, ceiling finish, and paint went into this project. Thanks again!&rdquo;</blockquote>
+            <figcaption>&mdash; Austin, Google review</figcaption>
+          </figure>
+          <figure class="quote quote-wide">
+            <div class="stars" role="img" aria-label="Rated 5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <blockquote>&ldquo;An AT&amp;T technician left some damage on my walls/ceiling during an internet installation. I immediately got on Yelp to find some help. I sent three businesses a Yelp message, and JT answered immediately. We started a text message thread to talk more about the estimates for repairing the damage, and he never left me in the air. He showed up at the exact time he told me he would, was incredibly friendly, and did a remarkable job. If you need someone accountable who will do a great job, this family man/business owner will not disappoint. Thanks again for your work, JT!&rdquo;</blockquote>
+            <figcaption>&mdash; Coty, Google review</figcaption>
+          </figure>
+        </div>
+      </section>
 
       <!-- BEFORE / AFTER -->
       <section class="wrap" id="transformation">
@@ -940,36 +999,6 @@
               <h3>Your choice of premium paint</h3>
               <p>We use the best products from Sherwin-Williams or Benjamin Moore &mdash; your preference on which brand goes on your walls. Need help picking a color? Color consultation comes with every signed-on project.</p>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- TESTIMONIALS -->
-      <section class="wrap" id="reviews">
-        <div class="sec-head">
-          <h2>What our customers say</h2>
-        </div>
-        <div class="quotes">
-          <figure class="quote">
-            <div class="stars" role="img" aria-label="Rated 5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-            <blockquote>&ldquo;Our house was listed for less than 24 hours and we had multiple offers. I&rsquo;m sure they were all impressed by the paint! JT (Joey) is the man!&rdquo;</blockquote>
-            <figcaption>&mdash; Terry</figcaption>
-          </figure>
-          <figure class="quote">
-            <div class="stars" role="img" aria-label="Rated 5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-            <blockquote>&ldquo;We are so pleased with the results!! Great guy to work with, prompt and neat.&rdquo;</blockquote>
-            <figcaption>&mdash; Paula</figcaption>
-          </figure>
-        </div>
-        <div class="google-reviews">
-          <div>
-            <div class="gr-stars" role="img" aria-label="Rated 5 out of 5 stars on Google">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-            <div class="gr-score">Rated 5.0 on Google</div>
-            <div class="gr-count">from 7 Google reviews</div>
-          </div>
-          <div class="gr-actions">
-            <a class="btn btn-accent" href="https://g.page/r/CduSgilNj1FDEBM/review" target="_blank" rel="noopener">Read our Google reviews</a>
-            <a class="btn btn-on-brand" href="https://g.page/r/CduSgilNj1FDEBM/review" target="_blank" rel="noopener">Leave us a review</a>
           </div>
         </div>
       </section>
