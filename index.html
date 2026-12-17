@@ -20,8 +20,9 @@
         --line: #ddd3c0;
         --brand: #1e3a2f;
         --brand-ink: #ffffff;
-        --accent: #bc5220;
-        --accent-ink: #ffffff;
+        --accent: #1caade;
+        --accent-ink: #052733;
+        --accent-text: #0a7196;
         --chip: #e9e1cf;
         --shadow: 0 10px 30px rgba(29, 36, 32, 0.12);
         color-scheme: light;
@@ -36,8 +37,9 @@
           --line: #3a423c;
           --brand: #2c5243;
           --brand-ink: #ffffff;
-          --accent: #d96f35;
-          --accent-ink: #16100b;
+          --accent: #1caade;
+          --accent-ink: #052733;
+          --accent-text: #1caade;
           --chip: #2c332e;
           --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
           color-scheme: dark;
@@ -54,7 +56,7 @@
         font-size: 17px;
       }
       img { max-width: 100%; display: block; }
-      a { color: var(--accent); }
+      a { color: var(--accent-text); }
       h1, h2, h3 {
         font-family: "Barlow Condensed", "Barlow", sans-serif;
         text-transform: uppercase;
@@ -76,7 +78,7 @@
       }
       .brandmark { display: flex; align-items: center; gap: 12px; min-width: 0; }
       .brand-badge {
-        background: var(--accent); color: #fff;
+        background: var(--accent); color: var(--accent-ink);
         font-family: "Barlow Condensed", sans-serif; font-weight: 700;
         font-size: 22px; line-height: 1; padding: 8px 10px 6px;
         border-radius: 6px; letter-spacing: 0.04em; flex: none;
@@ -94,7 +96,7 @@
       }
       .topbar nav a:hover { background: rgba(255,255,255,0.14); }
       .call-btn {
-        margin-left: auto; background: var(--accent); color: #fff !important;
+        margin-left: auto; background: var(--accent); color: var(--accent-ink) !important;
         text-decoration: none; font-weight: 700; padding: 12px 18px;
         border-radius: 8px; white-space: nowrap; font-size: 16px;
         display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
@@ -109,7 +111,7 @@
       .hero-grid { display: grid; gap: 28px; }
       @media (min-width: 900px) { .hero-grid { grid-template-columns: 1.05fr 1fr; align-items: center; } }
       .hero h1 { font-size: clamp(42px, 7vw, 68px); font-weight: 700; }
-      .hero h1 .hl { color: var(--accent); }
+      .hero h1 .hl { color: var(--accent-text); }
       .hero p.lede { font-size: 20px; color: var(--ink-soft); margin: 16px 0 0; max-width: 34em; }
       .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
       .btn {
@@ -118,7 +120,7 @@
         font-weight: 700; font-size: 17px; text-decoration: none; border: 2px solid transparent;
         cursor: pointer; font-family: inherit;
       }
-      .btn-accent { background: var(--accent); color: #fff; }
+      .btn-accent { background: var(--accent); color: var(--accent-ink); }
       .btn-outline { border-color: var(--brand); color: var(--brand); background: transparent; }
       @media (prefers-color-scheme: dark) { .btn-outline { border-color: var(--ink); color: var(--ink); } }
       .trust-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; padding: 0; list-style: none; }
@@ -201,7 +203,7 @@
       }
       .job .photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
       .job-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
-      .job-date { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--accent); }
+      .job-date { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--accent-text); }
       .job h3 { font-size: 23px; }
       .job p { margin: 0; color: var(--ink-soft); font-size: 15.5px; }
       .job a.fb-link { margin-top: auto; padding-top: 8px; font-weight: 600; font-size: 15px; min-height: 36px; display: inline-flex; align-items: center; }
@@ -209,7 +211,7 @@
       /* Wide before / after job (video stills) */
       .job-wide { grid-column: 1 / -1; }
       .ba-pairs { display: grid; gap: 22px; padding: 16px 16px 4px; }
-      .ba-pair-label { font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; font-size: 13px; color: var(--accent); margin-bottom: 8px; }
+      .ba-pair-label { font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; font-size: 13px; color: var(--accent-text); margin-bottom: 8px; }
       .ba-pair-photos { display: grid; gap: 10px; }
       @media (min-width: 620px) { .ba-pair-photos { grid-template-columns: 1fr 1fr; } }
       .photo-wrap { position: relative; }
@@ -218,7 +220,7 @@
         padding: 5px 12px; border-radius: 999px; background: rgba(20, 24, 22, 0.82); color: #fff;
         font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em;
       }
-      .photo-badge.after { background: var(--accent); }
+      .photo-badge.after { background: var(--accent); color: var(--accent-ink); }
       .job-wide .photo img { aspect-ratio: 16 / 9; }
 
       .past-list { margin-top: 30px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
@@ -306,7 +308,7 @@
       .quote .stars { color: #c9920e; font-size: 21px; letter-spacing: 0.18em; line-height: 1; }
       @media (prefers-color-scheme: dark) { .quote .stars { color: #e3b341; } }
       .quote blockquote { margin: 0; font-size: 19.5px; line-height: 1.5; }
-      .quote figcaption { margin-top: auto; font-weight: 700; color: var(--accent); }
+      .quote figcaption { margin-top: auto; font-weight: 700; color: var(--accent-text); }
 
       /* Tips */
       .tips { display: grid; gap: 16px; margin-top: 26px; }
@@ -360,7 +362,7 @@
 
       .mobile-call {
         position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
-        background: var(--accent); color: #fff; text-align: center;
+        background: var(--accent); color: var(--accent-ink); text-align: center;
         font-weight: 700; font-size: 18px; padding: 15px 12px calc(15px + env(safe-area-inset-bottom));
         text-decoration: none; box-shadow: 0 -4px 18px rgba(0,0,0,0.2);
       }
