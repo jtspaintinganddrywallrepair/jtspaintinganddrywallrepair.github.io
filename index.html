@@ -10,6 +10,32 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "JT's Painting & Drywall Repair",
+      "telephone": "502-203-5499",
+      "url": "https://jtspaintinganddrywallrepair.com",
+      "areaServed": [
+        { "@type": "City", "name": "Louisville", "address": { "@type": "PostalAddress", "addressLocality": "Louisville", "addressRegion": "KY" } },
+        "Nearby Indiana towns"
+      ],
+      "makesOffer": [
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Interior painting" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Exterior painting" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Drywall repair" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Plaster repair" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Wallpaper removal" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Power washing" } }
+      ],
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "5.0",
+        "reviewCount": "7"
+      }
+    }
+    </script>
     <style>
       :root {
         --bg: #faf7f1;
@@ -309,6 +335,26 @@
       @media (prefers-color-scheme: dark) { .quote .stars { color: #e3b341; } }
       .quote blockquote { margin: 0; font-size: 19.5px; line-height: 1.5; }
       .quote figcaption { margin-top: auto; font-weight: 700; color: var(--accent-text); }
+
+      /* Google reviews badge */
+      .google-reviews {
+        margin-top: 16px; background: var(--brand); color: var(--brand-ink);
+        border-radius: 12px; padding: 24px;
+        display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px;
+      }
+      .google-reviews .gr-stars { color: #e3b341; font-size: 26px; letter-spacing: 0.18em; line-height: 1; }
+      .google-reviews .gr-score {
+        font-family: "Barlow Condensed", "Barlow", sans-serif; font-weight: 700;
+        font-size: 30px; text-transform: uppercase; letter-spacing: 0.02em;
+        line-height: 1.05; margin-top: 8px;
+      }
+      .google-reviews .gr-count { opacity: 0.88; margin-top: 2px; font-size: 16px; }
+      .google-reviews .gr-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-left: auto; }
+      @media (max-width: 700px) {
+        .google-reviews .gr-actions { margin-left: 0; width: 100%; }
+        .google-reviews .gr-actions .btn { flex: 1 1 100%; }
+      }
+      .btn-on-brand { border-color: var(--brand-ink); color: var(--brand-ink); background: transparent; }
 
       /* Tips */
       .tips { display: grid; gap: 16px; margin-top: 26px; }
@@ -914,6 +960,17 @@
             <blockquote>&ldquo;We are so pleased with the results!! Great guy to work with, prompt and neat.&rdquo;</blockquote>
             <figcaption>&mdash; Paula</figcaption>
           </figure>
+        </div>
+        <div class="google-reviews">
+          <div>
+            <div class="gr-stars" role="img" aria-label="Rated 5 out of 5 stars on Google">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <div class="gr-score">Rated 5.0 on Google</div>
+            <div class="gr-count">from 7 Google reviews</div>
+          </div>
+          <div class="gr-actions">
+            <a class="btn btn-accent" href="https://g.page/r/CduSgilNj1FDEBM/review" target="_blank" rel="noopener">Read our Google reviews</a>
+            <a class="btn btn-on-brand" href="https://g.page/r/CduSgilNj1FDEBM/review" target="_blank" rel="noopener">Leave us a review</a>
+          </div>
         </div>
       </section>
 
