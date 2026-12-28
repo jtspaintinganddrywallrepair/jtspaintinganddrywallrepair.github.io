@@ -397,7 +397,16 @@
       textarea { min-height: 110px; resize: vertical; }
       .full { grid-column: 1 / -1; }
       .form-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+      .form-actions .btn[disabled] { opacity: 0.65; cursor: wait; }
       .form-note { color: var(--ink-soft); font-size: 14.5px; margin-top: 12px; }
+      .form-status { display: none; margin: 16px 0 0; padding: 14px 16px; border-radius: 9px; font-weight: 600; }
+      .form-status.show { display: block; }
+      .form-status.success { background: var(--brand); color: var(--brand-ink); }
+      .form-status.error { background: #fdecea; color: #7a1f1a; border: 1.5px solid #d98a84; }
+      @media (prefers-color-scheme: dark) {
+        .form-status.error { background: #3d2321; color: #f3c1bb; border-color: #8a4a44; }
+      }
+      .honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
       footer { margin-top: 64px; background: var(--brand); color: var(--brand-ink); }
       .foot-in { max-width: 1120px; margin: 0 auto; padding: 36px 20px 110px; display: grid; gap: 22px; }
@@ -1056,17 +1065,17 @@
       <section class="wrap" id="estimate">
         <div class="sec-head">
           <h2>Get your free estimate</h2>
-          <p>Call or text <a href="tel:+15022035499"><strong>502-203-5499</strong></a>, or message us through our <a href="https://www.facebook.com/profile.php?id=100070292857311" target="_blank" rel="noopener"><strong>Facebook Page</strong></a>. Fill this out first to get your details together, then send them to us either way. No upfront costs &mdash; ever.</p>
+          <p>Fill out the form below and hit Send, or call/text <a href="tel:+15022035499"><strong>502-203-5499</strong></a>, or message us through our <a href="https://www.facebook.com/profile.php?id=100070292857311" target="_blank" rel="noopener"><strong>Facebook Page</strong></a>. No upfront costs &mdash; ever.</p>
         </div>
         <form class="estimate" id="estimateForm">
           <div class="form-grid">
             <div>
               <label for="fName">Your name</label>
-              <input type="text" id="fName" name="name" autocomplete="name" placeholder="Your name" />
+              <input type="text" id="fName" name="name" autocomplete="name" placeholder="Your name" required />
             </div>
             <div>
               <label for="fPhone">Your phone</label>
-              <input type="tel" id="fPhone" name="phone" autocomplete="tel" placeholder="Best number to reach you" />
+              <input type="tel" id="fPhone" name="phone" autocomplete="tel" placeholder="Best number to reach you" required />
             </div>
             <div>
               <label for="fService">What do you need?</label>
@@ -1090,11 +1099,14 @@
               <textarea id="fDetails" name="details" placeholder="Rooms, wall damage, colors you like, timing — anything that helps. Tip: you can also text us a photo of a crack or room at 502-203-5499."></textarea>
             </div>
           </div>
+          <input type="text" name="_honey" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <div class="form-actions">
-            <a class="btn btn-accent" href="tel:+15022035499">Call 502-203-5499</a>
+            <button class="btn btn-accent" type="submit" id="estimateSubmit">Send my estimate request</button>
+            <a class="btn btn-outline" href="tel:+15022035499">Call 502-203-5499</a>
             <a class="btn btn-outline" href="https://www.facebook.com/profile.php?id=100070292857311" target="_blank" rel="noopener">Message us on Facebook</a>
           </div>
-          <p class="form-note">Jot your project details above, then call or text <strong>502-203-5499</strong> or send them to us in a Facebook message &mdash; whichever is easier for you. Free estimates, no upfront costs.</p>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          <p class="form-note">Hitting Send emails your request straight to JT&rsquo;s. Free estimates, no upfront costs. You can also text a photo of the job to <a href="tel:+15022035499"><strong>502-203-5499</strong></a>.</p>
         </form>
       </section>
     </main>
@@ -1238,11 +1250,65 @@
         });
       })();
 
-      // Estimate form has no submit button — visitors reach us by phone or
-      // Facebook message. Guard against an Enter-key submit reloading the page.
-      document.getElementById('estimateForm').addEventListener('submit', function (e) {
-        e.preventDefault();
-      });
+      // Estimate form: send the request to JT's business email via FormSubmit.
+      (function () {
+        var form = document.getElementById('estimateForm');
+        var btn = document.getElementById('estimateSubmit');
+        var status = document.getElementById('formStatus');
+        var sending = false;
+        function showStatus(kind, msg) {
+          status.className = 'form-status show ' + kind;
+          status.textContent = msg;
+        }
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (sending) return;
+          sending = true;
+          var originalLabel = btn.textContent;
+          btn.disabled = true;
+          btn.textContent = 'Sending\u2026';
+          status.className = 'form-status';
+          status.textContent = '';
+          var payload = {
+            name: form.elements.name.value.trim(),
+            phone: form.elements.phone.value.trim(),
+            service: form.elements.service.value,
+            area: form.elements.area.value.trim(),
+            details: form.elements.details.value.trim(),
+            _subject: 'New estimate request from jtspaintinganddrywallrepair.com',
+            _template: 'table',
+            _captcha: 'false',
+            _honey: form.elements._honey ? form.elements._honey.value : ''
+          };
+          fetch('https://formsubmit.co/ajax/jtspaintinganddrywallrepair@yahoo.com', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify(payload)
+          }).then(function (res) {
+            return res.json().catch(function () { return null; }).then(function (data) {
+              return { ok: res.ok, data: data };
+            });
+          }).then(function (result) {
+            // FormSubmit reports success as the string "true"; anything else
+            // (including a needs-activation response) is not a sent request.
+            if (result.ok && result.data && String(result.data.success) === 'true') {
+              showStatus('success', 'Thanks \u2014 your estimate request was sent to JT\u2019s. We\u2019ll get back to you soon. Need us sooner? Call or text 502-203-5499.');
+              form.reset();
+            } else {
+              showStatus('error', 'Sorry \u2014 your request didn\u2019t go through. Please call or text 502-203-5499 instead. Your details are still filled in above.');
+            }
+          }).catch(function () {
+            showStatus('error', 'Sorry \u2014 your request didn\u2019t go through. Please call or text 502-203-5499 instead. Your details are still filled in above.');
+          }).then(function () {
+            sending = false;
+            btn.disabled = false;
+            btn.textContent = originalLabel;
+          });
+        });
+      })();
     </script>
   </body>
 </html>
